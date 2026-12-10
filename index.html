@@ -152,7 +152,7 @@ main{height:100%;min-height:0;padding:14px 0 14px;display:flex;flex-direction:co
 dialog{margin:auto}
 /* ----- final polish ----- */
 @keyframes spin{to{transform:rotate(360deg)}}.spin{display:inline-block;animation:spin .8s linear infinite}
-#toasts{left:12px;right:auto;bottom:58px;width:252px;gap:8px}
+#toasts{left:auto;right:20px;bottom:62px;width:min(330px,calc(100vw - 32px));gap:8px}
 #toasts .toast p{-webkit-line-clamp:3}
 #p-overview table td{padding:4px 12px}#p-overview table th{padding:5px 12px}#p-overview .pill{padding:2px 12px;font-size:13px}
 @media(max-width:820px){#toasts{left:auto;right:12px;bottom:12px;width:min(330px,calc(100vw - 24px))}}
@@ -468,9 +468,9 @@ async function loadEval(){try{const d=await api('/api/evaluation');
   $('#evNote').textContent=d.note}catch(e){notify('high','Could not load evaluation',e.message)}}
 
 /* ---- fit: keep the reference layout at any window size (sidebar always on the left) ---- */
-function fitApp(){const a=$('.app'),tb=$('#toasts');if(innerWidth<=820){a.style.zoom='';a.style.width='';a.style.height='';tb.style.zoom='';return}
+function fitApp(){const a=$('.app');if(innerWidth<=820){a.style.zoom='';a.style.width='';a.style.height='';return}
   const s=Math.max(.4,Math.min(2,innerWidth/1672,innerHeight/941));
-  a.style.zoom=s;tb.style.zoom=s;a.style.width=(innerWidth/s)+'px';a.style.height=(innerHeight/s)+'px'}
+  a.style.zoom=s;a.style.width=(innerWidth/s)+'px';a.style.height=(innerHeight/s)+'px'}
 addEventListener('resize',fitApp);fitApp();
 
 /* ---- start ---- */
