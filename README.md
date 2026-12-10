@@ -9,10 +9,13 @@
 
 ToolTwin AI is a security operations dashboard that watches how AI-agent tools behave (file reads, database queries, API calls, outbound email) and flags activity that looks risky. Every event is scored by an **Isolation Forest** model combined with a **contextual rules engine**, and given a risk level of **Low**, **Medium** or **High**. Medium-risk events wait for a human decision; high-risk events are blocked (simulated).
 
-> **Team NeuralShield** · CSE (AI & ML) · VTU, 5th semester · Academic prototype
+## 🚀 Live Demo
 
-<!-- Add a screenshot: save it as docs/dashboard.png, then replace this line with:
-![ToolTwin AI dashboard](docs/dashboard.png) -->
+**Try ToolTwin AI:** [Open Live Dashboard](https://tooltwin-ai-q64v.onrender.com)
+
+> **Note:** This is an academic prototype using simulated activity and responses.
+
+> **Team NeuralShield** · CSE (AI & ML) · VTU, 5th semester · Academic prototype
 
 ---
 
@@ -75,7 +78,7 @@ The File Inspector is a **separate detector**. The Isolation Forest only analyse
 
 ## Project structure
 
-```
+```text
 .
 ├── server.py          # Flask backend: ML model, rules engine, file inspector, REST API
 ├── index.html         # Dashboard frontend (served by Flask at "/")
@@ -90,7 +93,7 @@ The File Inspector is a **separate detector**. The Isolation Forest only analyse
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<your-username>/tooltwin-ai.git
+git clone https://github.com/thanushreegm/tooltwin-ai.git
 cd tooltwin-ai
 
 # 2. (Optional) create a virtual environment
@@ -136,7 +139,7 @@ Measured on **300 freshly simulated, labelled activities** (150 normal, 75 mediu
 | Recall (suspicious) | 100% |
 | ROC-AUC (Isolation Forest scores alone, attack-type vs the rest) | 0.994 |
 
-> **Important:** the labels come from the simulator's own scenarios, so these numbers show how well the pipeline recovers *known* scenarios. They are **not** accuracy on real-world AI-agent traffic.
+> **Important:** The labels come from the simulator's own scenarios, so these numbers show how well the pipeline recovers *known* scenarios. They are **not** accuracy on real-world AI-agent traffic.
 
 ## Deployment
 
